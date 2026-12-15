@@ -1,0 +1,398 @@
+/* ============================================================================
+   APPLE-STYLE LIQUID GLASSMORPHISM & NATIVE iOS MOTION UTILITIES
+   ============================================================================ */
+
+:root {
+  --ios-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ios-tap: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+.cybrom-canvas {
+  background: linear-gradient(145deg, #ebf3fa 0%, #eff5fb 52%, #f3f7fb 100%);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'SF Pro Display',
+    'DM Sans',
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+.cybrom-coord-grid {
+  background-image:
+    linear-gradient(to right, rgba(220, 229, 240, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 229, 240, 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Frosted Liquid Glass Surfaces */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 0 rgba(15, 23, 42, 0.05),
+    0 0 0 0.5px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 20px 50px rgba(15, 23, 42, 0.07);
+}
+
+.liquid-glass-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(248, 251, 255, 0.7) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 0 rgba(15, 23, 42, 0.05),
+    0 0 0 0.5px rgba(15, 23, 42, 0.05),
+    0 2px 6px rgba(15, 23, 42, 0.03),
+    0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.54) 100%
+  );
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    0 0 0 0.5px rgba(15, 23, 42, 0.05),
+    0 8px 24px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 220ms var(--ios-ease),
+    background 220ms var(--ios-ease),
+    border-color 220ms var(--ios-ease),
+    box-shadow 220ms var(--ios-ease),
+    color 180ms var(--ios-ease),
+    opacity 180ms var(--ios-ease);
+  will-change: transform;
+}
+
+.liquid-glass-pill:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 0 0 0.5px rgba(37, 99, 235, 0.14),
+    0 12px 28px rgba(37, 99, 235, 0.1);
+}
+
+.liquid-blue-btn {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 45%, #1d4ed8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 0 rgba(15, 23, 42, 0.18),
+    0 14px 32px -6px rgba(37, 99, 235, 0.42),
+    0 4px 12px rgba(37, 99, 235, 0.22);
+  transition:
+    transform 220ms var(--ios-ease),
+    box-shadow 220ms var(--ios-ease),
+    filter 200ms var(--ios-ease),
+    opacity 180ms var(--ios-ease);
+  will-change: transform;
+}
+
+.liquid-blue-btn:hover {
+  background: linear-gradient(180deg, #4f8ff7 0%, #2563eb 45%, #1e40af 100%);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.6),
+    0 18px 36px -6px rgba(37, 99, 235, 0.5),
+    0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+/* Tactile iOS Press & Spring Micro-Interactions (GPU-only) */
+.ios-press {
+  transition:
+    transform 180ms var(--ios-ease),
+    opacity 180ms var(--ios-ease);
+  will-change: transform;
+}
+.ios-press:active {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+.ios-card-interactive {
+  transition:
+    transform 260ms var(--ios-ease),
+    box-shadow 260ms var(--ios-ease),
+    opacity 200ms var(--ios-ease);
+  will-change: transform;
+}
+.ios-card-interactive:hover {
+  transform: translate3d(0, -2px, 0);
+}
+.ios-card-interactive:active {
+  transform: scale(0.975);
+}
+
+.ios-nav-indicator {
+  transition:
+    transform 340ms var(--ios-spring),
+    width 340ms var(--ios-spring),
+    opacity 200ms var(--ios-ease);
+  will-change: transform, width;
+}
+
+/* Keyframes */
+@keyframes iosFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes iosSoftScale {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes iosTicketSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes iosBackdropIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes iosSheetUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosModalPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes iosDrawerDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes subtleSheen {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes driftSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-18px, 20px, 0) scale(0.96);
+  }
+}
+
+@keyframes driftReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-26px, 18px, 0) scale(1.05);
+  }
+  66% {
+    transform: translate3d(20px, -24px, 0) scale(0.97);
+  }
+}
+
+@keyframes orbGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(37, 99, 235, 0.45),
+      0 0 14px rgba(37, 99, 235, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(37, 99, 235, 0),
+      0 0 22px rgba(59, 130, 246, 0.8);
+  }
+}
+
+.ios-enter {
+  animation: iosFadeUp 380ms var(--ios-ease) both;
+  will-change: transform, opacity;
+}
+
+.ios-enter-card {
+  animation: iosSoftScale 420ms var(--ios-ease) both;
+  will-change: transform, opacity;
+}
+
+.ios-ticket-swap {
+  animation: iosTicketSwap 300ms var(--ios-ease) both;
+  will-change: transform, opacity;
+}
+
+.ios-backdrop-in {
+  animation: iosBackdropIn 240ms var(--ios-ease) both;
+}
+
+.ios-drawer-in {
+  animation: iosDrawerDown 280ms var(--ios-spring) both;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.ios-modal-panel {
+  animation: iosSheetUp 360ms var(--ios-spring) both;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .ios-modal-panel {
+    animation: iosModalPop 320ms var(--ios-spring) both;
+  }
+}
+
+.ios-stagger-1 {
+  animation-delay: 30ms;
+}
+.ios-stagger-2 {
+  animation-delay: 80ms;
+}
+.ios-stagger-3 {
+  animation-delay: 130ms;
+}
+.ios-stagger-4 {
+  animation-delay: 180ms;
+}
+.ios-stagger-5 {
+  animation-delay: 230ms;
+}
+.ios-stagger-6 {
+  animation-delay: 280ms;
+}
+
+.headline-sheen {
+  background: linear-gradient(
+    110deg,
+    #1d4ed8 0%,
+    #2563eb 42%,
+    #38bdf8 56%,
+    #2563eb 72%,
+    #1e40af 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: subtleSheen 8s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: driftSlow 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-drift-reverse {
+  animation: driftReverse 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-glow {
+  animation: orbGlow 2.4s ease-in-out infinite;
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
